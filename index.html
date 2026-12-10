@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAN/LIANGHUA 行程单 - 12月15日</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .flight-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .flight-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+        .card-1::before { background-color: #3b82f6; }
+        .card-2::before { background-color: #10b981; }
+        .card-3::before { background-color: #f59e0b; }
+        
+        .dash-line {
+            border-top: 2px dashed #e5e7eb;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .dash-line::before, .dash-line::after {
+            content: '';
+            position: absolute;
+            top: -7px;
+            width: 12px;
+            height: 12px;
+            background-color: #f3f4f6;
+            border-radius: 50%;
+        }
+        .dash-line::before { left: -20px; }
+        .dash-line::after { right: -20px; }
+        
+        /* Highlight specific area requested by user */
+        .highlight-red {
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 4px;
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased pb-24">
+
+    <!-- Header -->
+    <header class="bg-white px-6 py-5 shadow-sm sticky top-0 z-10">
+        <h1 class="text-2xl font-bold text-gray-800">12月15日 行程</h1>
+        <p class="text-sm text-gray-500 mt-1">出行人: FAN/LIANGHUA</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-4 mt-6">
+        
+        <!-- Flight 1 -->
+        <div class="flight-card card-1 p-5">
+            <div class="flex justify-between items-center text-sm text-gray-500 mb-2">
+                <span>第一程</span>
+                <span class="bg-gray-100 px-2 py-1 rounded text-xs">已出票</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="text-center w-1/3">
+                    <div class="text-3xl font-bold text-gray-800">08:00</div>
+                    <div class="text-xs text-gray-500 mt-1">萧山国际机场 T4</div>
+                </div>
+                <div class="w-1/3 flex flex-col items-center">
+                    <span class="text-xs text-gray-400">2时40分</span>
+                    <div class="w-full flex items-center justify-center my-1">
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                        <svg class="w-5 h-5 text-blue-500 mx-2 transform rotate-90" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                    </div>
+                </div>
+                <div class="text-center w-1/3">
+                    <div class="text-3xl font-bold text-gray-800">10:40</div>
+                    <div class="text-xs text-gray-500 mt-1">香港国际机场 T1</div>
+                </div>
+            </div>
+            <div class="dash-line"></div>
+            <div class="text-xs text-gray-500 flex justify-between items-center">
+                <span>当地时间</span>
+                <span>当地时间</span>
+            </div>
+        </div>
+
+        <!-- Flight 2 -->
+        <div class="flight-card card-2 p-5 mt-4">
+            <div class="flex justify-between items-center text-sm text-gray-500 mb-2">
+                <span class="flex items-center text-emerald-600 font-medium">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                    国泰航空 CX751
+                </span>
+                <span class="bg-gray-100 px-2 py-1 rounded text-xs">已出票</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="text-center w-1/3">
+                    <div class="text-3xl font-bold text-gray-800">14:30</div>
+                    <div class="text-xs text-gray-500 mt-1">香港国际机场 T1</div>
+                </div>
+                <div class="w-1/3 flex flex-col items-center">
+                    <span class="text-xs text-gray-400">3时10分</span>
+                    <div class="w-full flex items-center justify-center my-1">
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                        <svg class="w-5 h-5 text-emerald-500 mx-2 transform rotate-90" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                    </div>
+                </div>
+                <div class="text-center w-1/3">
+                    <div class="text-3xl font-bold text-gray-800">16:40</div>
+                    <div class="text-xs text-gray-500 mt-1">素万那普机场</div>
+                </div>
+            </div>
+            <div class="dash-line"></div>
+            <div class="text-xs text-gray-500 flex justify-between items-center">
+                <span>香港时间</span>
+                <span>曼谷时间</span>
+            </div>
+        </div>
+
+        <!-- Flight 3 -->
+        <div class="flight-card card-3 p-5 mt-4">
+            <div class="flex justify-between items-center text-sm text-gray-500 mb-2">
+                <span class="flex items-center text-amber-600 font-medium">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                    阿曼航空 WY816
+                </span>
+                <span class="bg-gray-100 px-2 py-1 rounded text-xs">已出票</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="text-center w-1/3">
+                    <div class="text-3xl font-bold text-gray-800">19:10</div>
+                    <div class="text-xs text-gray-500 mt-1">素万那普机场</div>
+                </div>
+                <div class="w-1/3 flex flex-col items-center">
+                    <span class="text-xs text-gray-400">6时10分</span>
+                    <div class="w-full flex items-center justify-center my-1">
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                        <svg class="w-5 h-5 text-amber-500 mx-2 transform rotate-90" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                        <div class="h-[1px] bg-gray-300 w-full"></div>
+                    </div>
+                </div>
+                <div class="text-center w-1/3 highlight-red">
+                    <div class="text-3xl font-bold text-gray-800">22:20</div>
+                    <div class="text-xs text-gray-500 mt-1">马斯喀特机场</div>
+                </div>
+            </div>
+            <div class="dash-line"></div>
+            <div class="text-xs text-gray-500 flex justify-between items-center">
+                <span>曼谷时间</span>
+                <span>马斯喀特时间</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-md border-t border-gray-200">
+        <button onclick="addToCalendar()" class="w-full bg-black text-white font-semibold py-4 rounded-xl shadow-lg flex justify-center items-center active:scale-95 transition-transform">
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            一键加入苹果手机日历
+        </button>
+    </div>
+
+    <script>
+        function addToCalendar() {
+            // 生成 ICS 文件内容 (使用 2026年，采用 UTC 时间 'Z' 保证所有时区设备显示正确)
+            // 杭州/香港 UTC+8, 曼谷 UTC+7, 马斯喀特 UTC+4
+            
+            // 航班1: 08:00 (UTC+8) -> 00:00 UTC | 10:40 (UTC+8) -> 02:40 UTC
+            // 航班2: 14:30 (UTC+8) -> 06:30 UTC | 16:40 (UTC+7) -> 09:40 UTC
+            // 航班3: 19:10 (UTC+7) -> 12:10 UTC | 22:20 (UTC+4) -> 18:20 UTC
+
+            const icsData = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ItineraryApp//CN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+SUMMARY:✈️ 杭州 ✈ 香港 (第一程)
+DTSTART:20261215T000000Z
+DTEND:20261215T024000Z
+LOCATION:萧山国际机场 T4 -> 香港国际机场 T1
+DESCRIPTION:出行人: FAN/LIANGHUA\\n起飞: 08:00 (北京时间)\\n降落: 10:40 (香港时间)\\n航程: 2小时40分
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:✈️ 香港 ✈ 曼谷 (国泰 CX751)
+DTSTART:20261215T063000Z
+DTEND:20261215T094000Z
+LOCATION:香港国际机场 T1 -> 素万那普国际机场
+DESCRIPTION:出行人: FAN/LIANGHUA\\n起飞: 14:30 (香港时间)\\n降落: 16:40 (曼谷时间)\\n航程: 3小时10分
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:✈️ 曼谷 ✈ 马斯喀特 (阿曼 WY816)
+DTSTART:20261215T121000Z
+DTEND:20261215T182000Z
+LOCATION:素万那普国际机场 -> 马斯喀特国际机场
+DESCRIPTION:出行人: FAN/LIANGHUA\\n起飞: 19:10 (曼谷时间)\\n降落: 22:20 (马斯喀特时间)\\n航程: 6小时10分\\n*注意: 22:20 为阿曼当地时间
+END:VEVENT
+END:VCALENDAR`;
+
+            // 创建 Blob 并触发下载 (苹果 Safari 识别 .ics 后会自动打开添加到日历的界面)
+            const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'flights_itinerary.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
