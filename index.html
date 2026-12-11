@@ -185,9 +185,9 @@
 
     <!-- Floating Action Button -->
     <div class="fixed bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-md border-t border-gray-200">
-        <button onclick="addToCalendar()" class="w-full bg-black text-white font-semibold py-4 rounded-xl shadow-lg flex justify-center items-center active:scale-95 transition-transform">
+        <button id="calendar-btn" onclick="addToCalendar()" class="w-full bg-black text-white font-semibold py-4 rounded-xl shadow-lg flex justify-center items-center active:scale-95 transition-transform">
             <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            一键加入苹果手机日历
+            <span id="btn-text">一键加入苹果日历</span>
         </button>
     </div>
 
@@ -243,7 +243,7 @@
             // 日历中显示的说明文字
             const descName = `本人: ${p.en}\\n同行人: ${others}`;
 
-            // 生成 ICS 文件内容
+            // 生成 ICS 文件内容 (加入了 VALARM 提醒功能，提前3小时提醒)
             const icsData = `BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//ItineraryApp//CN
@@ -255,6 +255,11 @@ DTSTART:20261215T000000Z
 DTEND:20261215T024000Z
 LOCATION:萧山国际机场 T4 -> 香港国际机场 T1
 DESCRIPTION:${descName}\\n起飞: 08:00 (北京时间)\\n降落: 10:40 (香港时间)\\n航程: 2小时40分
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:提醒：航班将在3小时后起飞
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:✈️ 香港 ✈ 曼谷 (国泰 CX751)
@@ -262,6 +267,11 @@ DTSTART:20261215T063000Z
 DTEND:20261215T094000Z
 LOCATION:香港国际机场 T1 -> 素万那普国际机场
 DESCRIPTION:${descName}\\n起飞: 14:30 (香港时间)\\n降落: 16:40 (曼谷时间)\\n航程: 3小时10分
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:提醒：航班将在3小时后起飞
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:✈️ 曼谷 ✈ 马斯喀特 (阿曼 WY816)
@@ -269,6 +279,11 @@ DTSTART:20261215T121000Z
 DTEND:20261215T182000Z
 LOCATION:素万那普国际机场 -> 马斯喀特国际机场
 DESCRIPTION:${descName}\\n起飞: 19:10 (曼谷时间)\\n降落: 22:20 (马斯喀特时间)\\n航程: 6小时10分\\n*注意: 22:20 为阿曼当地时间
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:提醒：航班将在3小时后起飞
+END:VALARM
 END:VEVENT
 END:VCALENDAR`;
 
