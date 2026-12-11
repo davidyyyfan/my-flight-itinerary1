@@ -68,11 +68,19 @@
     <!-- Header -->
     <header class="bg-white px-6 py-5 shadow-sm sticky top-0 z-10">
         <h1 class="text-2xl font-bold text-gray-800">12月15日 行程</h1>
-        <p class="text-sm text-gray-500 mt-1">出行人: XIONG/WEI, FAN/LIANGHUA</p>
+        <p class="text-sm text-gray-500 mt-1" id="header-traveler">出行人: 加载中...</p>
     </header>
 
+    <!-- Traveler Selection -->
+    <div class="px-4 mt-5">
+        <label class="block text-sm font-medium text-gray-700 mb-3">请选择您本人（将生成您的专属日历）：</label>
+        <div class="flex flex-wrap gap-2.5" id="traveler-buttons">
+            <!-- 按钮由JS动态生成 -->
+        </div>
+    </div>
+
     <!-- Main Content -->
-    <main class="px-4 mt-6">
+    <main class="px-4 mt-5">
         
         <!-- Flight 1 -->
         <div class="flight-card card-1 p-5">
@@ -184,14 +192,58 @@
     </div>
 
     <script>
-        function addToCalendar() {
-            // 生成 ICS 文件内容 (使用 2026年，采用 UTC 时间 'Z' 保证所有时区设备显示正确)
-            // 杭州/香港 UTC+8, 曼谷 UTC+7, 马斯喀特 UTC+4
-            
-            // 航班1: 08:00 (UTC+8) -> 00:00 UTC | 10:40 (UTC+8) -> 02:40 UTC
-            // 航班2: 14:30 (UTC+8) -> 06:30 UTC | 16:40 (UTC+7) -> 09:40 UTC
-            // 航班3: 19:10 (UTC+7) -> 12:10 UTC | 22:20 (UTC+4) -> 18:20 UTC
+        // 定义所有的出行人信息
+        const passengers = [
+            { cn: "熊伟", en: "XIONG/WEI" },
+            { cn: "范亮华", en: "FAN/LIANGHUA" },
+            { cn: "廖振华", en: "LIAO/ZHENHUA" },
+            { cn: "马扬玥", en: "MA/YANGYUE" },
+            { cn: "刘宇扬", en: "LIU/YUYANG" }
+        ];
 
+        let selectedPassengerIndex = 0; // 默认选中第一个
+
+        function init() {
+            const container = document.getElementById('traveler-buttons');
+            // 动态生成按钮
+            container.innerHTML = passengers.map((p, i) => `
+                <button onclick="selectPassenger(${i})" id="btn-${i}"
+                    class="px-4 py-2 rounded-full text-sm font-medium border transition-colors outline-none focus:outline-none ${i === 0 ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-white text-gray-600 border-gray-300'}">
+                    ${p.cn}
+                </button>
+            `).join('');
+            updateDisplay();
+        }
+
+        function selectPassenger(index) {
+            // 取消之前选中按钮的高亮状态
+            const oldBtn = document.getElementById(`btn-${selectedPassengerIndex}`);
+            oldBtn.className = "px-4 py-2 rounded-full text-sm font-medium border transition-colors outline-none focus:outline-none bg-white text-gray-600 border-gray-300";
+            
+            selectedPassengerIndex = index;
+            
+            // 给新点击的按钮加上高亮状态
+            const newBtn = document.getElementById(`btn-${selectedPassengerIndex}`);
+            newBtn.className = "px-4 py-2 rounded-full text-sm font-medium border transition-colors outline-none focus:outline-none bg-blue-600 text-white border-blue-600 shadow-md";
+            
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const p = passengers[selectedPassengerIndex];
+            // 挑出其他4个人的名字作为同行人
+            const others = passengers.filter((_, i) => i !== selectedPassengerIndex).map(o => o.cn).join(', ');
+            document.getElementById('header-traveler').innerText = `本人: ${p.cn} (同行: ${others})`;
+        }
+
+        function addToCalendar() {
+            const p = passengers[selectedPassengerIndex];
+            const others = passengers.filter((_, i) => i !== selectedPassengerIndex).map(o => o.en).join(', ');
+            
+            // 日历中显示的说明文字
+            const descName = `本人: ${p.en}\\n同行人: ${others}`;
+
+            // 生成 ICS 文件内容
             const icsData = `BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//ItineraryApp//CN
@@ -202,35 +254,37 @@ SUMMARY:✈️ 杭州 ✈ 香港 (第一程)
 DTSTART:20261215T000000Z
 DTEND:20261215T024000Z
 LOCATION:萧山国际机场 T4 -> 香港国际机场 T1
-DESCRIPTION:出行人: XIONG/WEI, FAN/LIANGHUA\\n起飞: 08:00 (北京时间)\\n降落: 10:40 (香港时间)\\n航程: 2小时40分
+DESCRIPTION:${descName}\\n起飞: 08:00 (北京时间)\\n降落: 10:40 (香港时间)\\n航程: 2小时40分
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:✈️ 香港 ✈ 曼谷 (国泰 CX751)
 DTSTART:20261215T063000Z
 DTEND:20261215T094000Z
 LOCATION:香港国际机场 T1 -> 素万那普国际机场
-DESCRIPTION:出行人: XIONG/WEI, FAN/LIANGHUA\\n起飞: 14:30 (香港时间)\\n降落: 16:40 (曼谷时间)\\n航程: 3小时10分
+DESCRIPTION:${descName}\\n起飞: 14:30 (香港时间)\\n降落: 16:40 (曼谷时间)\\n航程: 3小时10分
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:✈️ 曼谷 ✈ 马斯喀特 (阿曼 WY816)
 DTSTART:20261215T121000Z
 DTEND:20261215T182000Z
 LOCATION:素万那普国际机场 -> 马斯喀特国际机场
-DESCRIPTION:出行人: XIONG/WEI, FAN/LIANGHUA\\n起飞: 19:10 (曼谷时间)\\n降落: 22:20 (马斯喀特时间)\\n航程: 6小时10分\\n*注意: 22:20 为阿曼当地时间
+DESCRIPTION:${descName}\\n起飞: 19:10 (曼谷时间)\\n降落: 22:20 (马斯喀特时间)\\n航程: 6小时10分\\n*注意: 22:20 为阿曼当地时间
 END:VEVENT
 END:VCALENDAR`;
 
-            // 创建 Blob 并触发下载 (苹果 Safari 识别 .ics 后会自动打开添加到日历的界面)
             const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'flights_itinerary.ics';
+            a.download = `flights_itinerary.ics`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             window.URL.revokeObjectURL(url);
         }
+
+        // 页面加载完成后初始化
+        window.onload = init;
     </script>
 </body>
 </html>
